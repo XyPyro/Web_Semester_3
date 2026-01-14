@@ -1,0 +1,72 @@
+//TEST SERVER
+GET http://localhost:3000/test
+
+###//CREATE ROLE
+POST http://localhost:3000/roles
+Content-Type: application/json
+
+{
+  "role_name": "manager"
+}
+
+###
+POST http://localhost:3000/roles
+Content-Type: application/json
+
+{
+  "role_name": "power_man"
+}
+
+###//REGISTER USER
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "name": "Admin Pertamina",
+  "email": "admin@pertamina.com",
+  "password": "123456",
+  "confPassword": "123456",
+  "role_id": 1
+}
+
+###//LOGIN
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "admin@pertamina.com",
+  "password": "123456"
+}
+
+###//CREATE PROFILE (CRUD – CREATE)
+POST http://localhost:3000/profiles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJNYW5hZ2VyIiwiaWF0IjoxNzY4NDI1NjU1LCJleHAiOjE3Njg1MTIwNTV9.V84DkGbVZcO9MU0Q8mqonWgIveoSA55Tf_0EuEAhw-I
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "department": "Operasional",
+  "position": "Supervisor",
+  "phone": "08123456789"
+}
+
+###//READ ALL PROFILE
+GET http://localhost:3000/profiles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJNYW5hZ2VyIiwiaWF0IjoxNzY4NDI1NjU1LCJleHAiOjE3Njg1MTIwNTV9.V84DkGbVZcO9MU0Q8mqonWgIveoSA55Tf_0EuEAhw-I
+
+###//READ PROFILE BY ID
+GET http://localhost:3000/profiles/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJNYW5hZ2VyIiwiaWF0IjoxNzY4NDI1NjU1LCJleHAiOjE3Njg1MTIwNTV9
+
+###//UPDATE PROFILE
+PATCH http://localhost:3000/profiles/1
+Authorization: Bearer TOKEN_KAMU
+Content-Type: application/json
+
+{
+  "position": "Manager Operasional"
+}
+
+###//DELETE PROFILE
+DELETE http://localhost:3000/profiles/1
+Authorization: Bearer TOKEN_KAMU
